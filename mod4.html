@@ -232,18 +232,21 @@ body::before{
   align-items: center;
   gap: 14px;
   margin-bottom: 16px;
+  width: 100%;
 }
 
 .banner-box{
-  width: 100%;
-  padding: 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px;
   border-radius: 16px;
   background: rgba(10, 16, 32, .82);
   border: 1px solid rgba(56, 189, 248, .14);
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  transition: width .2s ease, height .2s ease;
 }
 
 .banner-box iframe{
@@ -251,6 +254,8 @@ body::before{
   border: 0;
   background: transparent;
   max-width: 100%;
+  width: auto;
+  height: auto;
 }
 
 .timer-card{
@@ -433,7 +438,6 @@ body::before{
       <span class="arrows"><span>↓</span><span>↓</span><span>↓</span></span>
     </div>
 
-    <!-- مؤشر الخطوات -->
     <div class="card steps">
       <div class="steps-top">
         <span class="steps-label">الخطوة 4 / 4</span>
@@ -445,14 +449,12 @@ body::before{
       </div>
     </div>
 
-    <!-- البنرات المستقلة 100% بين الخطوة ويرجى الانتظار -->
     <div class="banners-zone" aria-label="إعلانات">
       <div class="banner-box" id="bannerNativeWrap"></div>
       <div class="banner-box" id="banner320Wrap1"></div>
       <div class="banner-box" id="banner320Wrap2"></div>
     </div>
 
-    <!-- العد التنازلي + زر التحميل النهائي -->
     <div class="card timer-card">
 
       <p class="timer-label" id="timerLabel">يرجى الانتظار...</p>
@@ -527,22 +529,86 @@ body::before{
   var rawId  = params.get('id');
   var modId  = rawId ? rawId.trim() : '';
 
-  function mountIsolatedBanner(containerId, htmlContent, width, minHeight) {
+  function mountIsolatedBanner(containerId, htmlContent, initialWidth, initialHeight) {
     var host = document.getElementById(containerId);
     if (!host) { return; }
     host.innerHTML = '';
 
     var iframe = document.createElement('iframe');
-    iframe.style.width = width ? width + 'px' : '100%';
-    iframe.style.minHeight = (minHeight || 60) + 'px';
+    iframe.style.width = initialWidth ? initialWidth + 'px' : '100%';
+    iframe.style.height = (initialHeight || 50) + 'px';
+    iframe.style.maxWidth = '100%';
+    iframe.style.display = 'block';
+    iframe.style.border = '0';
     iframe.setAttribute('scrolling', 'no');
     iframe.setAttribute('loading', 'lazy');
     iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
 
+    var frameId = 'bframe_' + containerId + '_' + Math.random().toString(36).slice(2, 8);
+    iframe.name = frameId;
+
+    function fitFrameToContent(w, h) {
+      var cleanW = Math.max(0, Math.ceil(Number(w) || 0));
+      var cleanH = Math.max(0, Math.ceil(Number(h) || 0));
+      var maxAvailW = Math.max(120, (host.parentElement ? host.parentElement.clientWidth : window.innerWidth) - 20);
+
+      if (cleanW > 0) {
+        iframe.style.width = Math.min(cleanW, maxAvailW) + 'px';
+      } else if (initialWidth) {
+        iframe.style.width = Math.min(initialWidth, maxAvailW) + 'px';
+      } else {
+        iframe.style.width = maxAvailW + 'px';
+      }
+
+      if (cleanH > 0) {
+        iframe.style.height = cleanH + 'px';
+      }
+    }
+
+    function onMessage(ev) {
+      if (!ev.data || ev.data.__bannerResize !== frameId) { return; }
+      fitFrameToContent(ev.data.width, ev.data.height);
+    }
+    window.addEventListener('message', onMessage);
+
+    var reporterScript =
+      '<script>' +
+      '(function(){' +
+      '  var fid = ' + JSON.stringify(frameId) + ';' +
+      '  function measure(){' +
+      '    var b = document.body;' +
+      '    var e = document.documentElement;' +
+      '    if(!b || !e) return;' +
+      '    var w = 0, h = 0;' +
+      '    var kids = b.children;' +
+      '    for(var i = 0; i < kids.length; i++){' +
+      '      var el = kids[i];' +
+      '      if(el.tagName === "SCRIPT") continue;' +
+      '      var r = el.getBoundingClientRect();' +
+      '      if(r.width > w) w = r.width;' +
+      '      if(r.height > h) h = r.height;' +
+      '    }' +
+      '    if(!w) w = Math.max(b.scrollWidth || 0, e.scrollWidth || 0);' +
+      '    if(!h) h = Math.max(b.scrollHeight || 0, e.scrollHeight || 0);' +
+      '    parent.postMessage({ __bannerResize: fid, width: w, height: h }, "*");' +
+      '  }' +
+      '  window.addEventListener("load", function(){ measure(); setTimeout(measure, 300); setTimeout(measure, 1000); setTimeout(measure, 2500); });' +
+      '  if(window.ResizeObserver){' +
+      '    var ro = new ResizeObserver(function(){ measure(); });' +
+      '    if(document.body) ro.observe(document.body);' +
+      '  }' +
+      '  if(window.MutationObserver){' +
+      '    var mo = new MutationObserver(function(){ measure(); });' +
+      '    mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true });' +
+      '  }' +
+      '  setInterval(measure, 1200);' +
+      '})();' +
+      '<\/script>';
+
     iframe.srcdoc =
       '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">' +
-      '<style>*{margin:0;padding:0;box-sizing:border-box;}body{display:flex;justify-content:center;align-items:center;min-height:' + (minHeight || 60) + 'px;background:transparent;overflow:hidden;}</style>' +
-      '</head><body>' + htmlContent + '</body></html>';
+      '<style>*{margin:0;padding:0;box-sizing:border-box;}html,body{width:fit-content;min-width:0;max-width:100%;height:auto;min-height:0;background:transparent;overflow:hidden;}</style>' +
+      '</head><body>' + htmlContent + reporterScript + '</body></html>';
 
     host.appendChild(iframe);
   }
@@ -558,9 +624,9 @@ body::before{
       '<\/script>' +
       '<script data-cfasync="false" src="https://bellnewyork.org/22/2741db42dfe5a2bde10c5162ee5b7b18"><\/script>';
 
-    mountIsolatedBanner('bannerNativeWrap', nativeHtml, null, 110);
-    mountIsolatedBanner('banner320Wrap1', banner320Html, 320, 56);
-    mountIsolatedBanner('banner320Wrap2', banner320Html, 320, 56);
+    mountIsolatedBanner('bannerNativeWrap', nativeHtml, null, 80);
+    mountIsolatedBanner('banner320Wrap1', banner320Html, 320, 50);
+    mountIsolatedBanner('banner320Wrap2', banner320Html, 320, 50);
   }
 
   function stepKey(stepNumber, id) {
