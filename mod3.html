@@ -4,17 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070f">
+<link rel="icon" type="image/x-icon" href="fav.ico">
 <title>Maher Mods — الخطوة 3</title>
 
-<!-- خط Cairo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 
 <style>
-/* ============================================================
-   المتغيرات العامة (مطابقة تمامًا لـ mod.html و mod2.html)
-   ============================================================ */
 :root{
   --bg:            #05070f;
   --card-bg-1:     rgba(18, 28, 50, .92);
@@ -27,15 +24,7 @@
   --radius:        20px;
 }
 
-/* ============================================================
-   إعادة الضبط الأساسية
-   ============================================================ */
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+*{ margin: 0; padding: 0; box-sizing: border-box; }
 html{ -webkit-text-size-adjust: 100%; }
 
 body{
@@ -54,7 +43,6 @@ body{
   background-attachment: fixed;
 }
 
-/* شبكة خفيفة في الخلفية */
 body::before{
   content: "";
   position: fixed;
@@ -69,9 +57,6 @@ body::before{
   z-index: 0;
 }
 
-/* ============================================================
-   الحاوية الرئيسية
-   ============================================================ */
 .wrap{
   position: relative;
   z-index: 1;
@@ -82,9 +67,6 @@ body::before{
   padding: 26px 16px 0;
 }
 
-/* ============================================================
-   البطاقات
-   ============================================================ */
 .card{
   background: linear-gradient(160deg, var(--card-bg-1), var(--card-bg-2));
   border: 1px solid var(--border);
@@ -97,9 +79,6 @@ body::before{
   -webkit-backdrop-filter: blur(10px);
 }
 
-/* ============================================================
-   حالات التحميل والخطأ
-   ============================================================ */
 .state{
   padding: 44px 22px;
   text-align: center;
@@ -146,23 +125,16 @@ body::before{
   color: #ffdfdf;
 }
 
-/* ============================================================
-   محتوى الصفحة بعد نجاح التحقق
-   ============================================================ */
 .content{ animation: fadeUp .55s ease both; }
 
-/* ---------- الترويسة: الشعار + اسم المود ---------- */
-.head{
-  text-align: center;
-  padding: 6px 0 2px;
-}
+.head{ text-align: center; padding: 6px 0 2px; }
 
 .logo{
   display: block;
   width: 100%;
   max-width: 500px;
   height: auto;
-  aspect-ratio: 500 / 126;      /* الحفاظ على أبعاد الشعار الأصلية */
+  aspect-ratio: 500 / 126;
   object-fit: contain;
   margin: 0 auto;
   filter: drop-shadow(0 8px 26px rgba(34, 211, 238, .38));
@@ -176,7 +148,7 @@ body::before{
   text-align: center;
   word-break: break-word;
   overflow-wrap: anywhere;
-  unicode-bidi: plaintext;      /* يظهر اسم الملف بشكله الأصلي */
+  unicode-bidi: plaintext;
   background: linear-gradient(120deg, #ffffff 0%, #bfe9ff 45%, #22d3ee 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -184,7 +156,6 @@ body::before{
   filter: drop-shadow(0 0 22px rgba(34, 211, 238, .3));
 }
 
-/* ---------- مؤشر التمرير المتحرك ---------- */
 .scroll-hint{
   display: flex;
   align-items: center;
@@ -211,7 +182,6 @@ body::before{
 .scroll-hint .arrows span:nth-child(2){ animation-delay: .16s; }
 .scroll-hint .arrows span:nth-child(3){ animation-delay: .32s; }
 
-/* ---------- مؤشر الخطوات ---------- */
 .steps{
   padding: 18px 20px 20px;
   margin-bottom: 16px;
@@ -225,11 +195,7 @@ body::before{
   gap: 10px;
 }
 
-.steps-label{
-  font-size: .98rem;
-  font-weight: 700;
-  color: #cfe4ff;
-}
+.steps-label{ font-size: .98rem; font-weight: 700; color: #cfe4ff; }
 
 .steps-count{
   font-size: .82rem;
@@ -260,7 +226,33 @@ body::before{
   animation: barFill 1s cubic-bezier(.22, .9, .3, 1) .25s forwards;
 }
 
-/* ---------- بطاقة العد التنازلي ---------- */
+.banners-zone{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.banner-box{
+  width: 100%;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(10, 16, 32, .82);
+  border: 1px solid rgba(56, 189, 248, .14);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.banner-box iframe{
+  display: block;
+  border: 0;
+  background: transparent;
+  max-width: 100%;
+}
+
 .timer-card{
   padding: 28px 22px 26px;
   text-align: center;
@@ -282,17 +274,10 @@ body::before{
   filter: drop-shadow(0 0 22px rgba(34, 211, 238, .35));
 }
 
-.ring svg{
-  display: block;
-  transform: rotate(-90deg);   /* بداية القوس من الأعلى */
-}
-
-.ring-track{
-  stroke: rgba(56, 189, 248, .14);
-}
-
+.ring svg{ display: block; transform: rotate(-90deg); }
+.ring-track{ stroke: rgba(56, 189, 248, .14); }
 .ring-prog{
-  stroke-dasharray: 339.292;   /* 2 * π * 54 */
+  stroke-dasharray: 339.292;
   stroke-dashoffset: 0;
   transition: stroke-dashoffset .12s linear;
 }
@@ -309,7 +294,6 @@ body::before{
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- الأزرار ---------- */
 .btn{
   display: inline-flex;
   align-items: center;
@@ -349,12 +333,8 @@ body::before{
   border: 1px solid rgba(56, 189, 248, .3);
 }
 
-/* ---------- حالة الإخفاء ---------- */
 .hidden{ display: none !important; }
 
-/* ============================================================
-   التذييل
-   ============================================================ */
 .footer{
   position: relative;
   z-index: 1;
@@ -365,41 +345,30 @@ body::before{
   font-weight: 600;
   line-height: 2;
   color: #6f88ad;
-  direction: ltr;              /* الحفاظ على النص كما هو مكتوب */
+  direction: ltr;
   unicode-bidi: isolate;
 }
 
 .footer .line-1{ color: #8ba3c7; }
 .footer .line-2{ color: #5d789c; }
 
-/* ============================================================
-   الحركات (Animations)
-   ============================================================ */
 @keyframes fadeUp{
   from{ opacity: 0; transform: translateY(14px); }
   to  { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes floatY{
   0%, 100%{ transform: translateY(0); }
   50%     { transform: translateY(-6px); }
 }
-
 @keyframes arrowPulse{
   0%, 100%{ opacity: .22; transform: translateY(0); }
   50%     { opacity: 1;   transform: translateY(4px); }
 }
-
-/* شريط التقدم يصل إلى 75% في الخطوة الثالثة */
-@keyframes barFill{
-  to{ width: 75%; }
-}
-
+@keyframes barFill{ to{ width: 75%; } }
 @keyframes btnIn{
   from{ opacity: 0; transform: scale(.9); }
   to  { opacity: 1; transform: scale(1); }
 }
-
 @keyframes glowPulse{
   0%, 100%{
     box-shadow:
@@ -412,12 +381,8 @@ body::before{
       0 18px 46px -8px rgba(34, 211, 238, 1);
   }
 }
+@keyframes spin{ to{ transform: rotate(360deg); } }
 
-@keyframes spin{
-  to{ transform: rotate(360deg); }
-}
-
-/* احترام تفضيل تقليل الحركة */
 @media (prefers-reduced-motion: reduce){
   *{
     animation-duration: .001ms !important;
@@ -426,9 +391,6 @@ body::before{
   }
 }
 
-/* ============================================================
-   تحسينات للهواتف
-   ============================================================ */
 @media (max-width: 480px){
   .wrap{ padding: 18px 13px 0; }
   .state{ padding: 34px 18px; }
@@ -446,17 +408,11 @@ body::before{
 
 <main class="wrap">
 
-  <!-- ==========================================================
-       حالة 1 : جارٍ التحقق من الخطوات السابقة وتحميل بيانات المود
-       ========================================================== -->
   <section id="stateLoading" class="card state" role="status" aria-live="polite">
     <div class="loader" aria-hidden="true"></div>
     <p class="state-text">جارٍ التحقق من الخطوات السابقة...</p>
   </section>
 
-  <!-- ==========================================================
-       حالة 2 : رسالة خطأ / رفض وصول
-       ========================================================== -->
   <section id="stateError" class="card state hidden" role="alert" aria-live="assertive">
     <div class="err-icon" aria-hidden="true">!</div>
     <h2 class="err-title" id="errTitle">تعذّر تحميل الصفحة</h2>
@@ -464,25 +420,20 @@ body::before{
     <button type="button" class="btn btn-ghost" id="errBtn">إعادة المحاولة</button>
   </section>
 
-  <!-- ==========================================================
-       حالة 3 : المحتوى الأساسي (بعد اجتياز كل الفحوصات)
-       ========================================================== -->
   <section id="stateContent" class="content hidden">
 
-    <!-- الترويسة -->
     <header class="head">
       <img src="logo.png" alt="Maher Mods" class="logo" width="500" height="126">
       <h1 class="mod-title" id="modTitle">—</h1>
     </header>
 
-    <!-- مؤشر التمرير المتحرك -->
     <div class="scroll-hint" aria-hidden="true">
       <span class="arrows"><span>↓</span><span>↓</span><span>↓</span></span>
       <span>انزل للأسفل</span>
       <span class="arrows"><span>↓</span><span>↓</span><span>↓</span></span>
     </div>
 
-    <!-- مؤشر الخطوات : الخطوة 3 من 4 -->
+    <!-- مؤشر الخطوات -->
     <div class="card steps">
       <div class="steps-top">
         <span class="steps-label">الخطوة 3 / 4</span>
@@ -492,6 +443,13 @@ body::before{
            aria-label="تقدم خطوات التحميل">
         <div class="bar-fill"></div>
       </div>
+    </div>
+
+    <!-- البنرات المستقلة 100% بين الخطوة ويرجى الانتظار -->
+    <div class="banners-zone" aria-label="إعلانات">
+      <div class="banner-box" id="bannerNativeWrap"></div>
+      <div class="banner-box" id="banner320Wrap1"></div>
+      <div class="banner-box" id="banner320Wrap2"></div>
     </div>
 
     <!-- العد التنازلي + زر المتابعة -->
@@ -514,7 +472,6 @@ body::before{
         <span class="ring-num" id="timerNum">7</span>
       </div>
 
-      <!-- الزر مخفي تمامًا حتى انتهاء العد التنازلي -->
       <button type="button" class="btn btn-continue hidden" id="continueBtn">متابعة ←</button>
 
     </div>
@@ -523,40 +480,31 @@ body::before{
 
 </main>
 
-<!-- ============================================================
-     التذييل
-     ============================================================ -->
 <footer class="footer">
   <div class="line-1">© Maher Mods - Egypt 2026</div>
   <div class="line-2">Powered By ATTDES.online</div>
 </footer>
 
+<script data-cfasync="false" src="https://accountut.com/1/f7614ac4028f927ba701ef488bc706e4"></script>
+<script data-cfasync="false" src="https://bellnewyork.org/14/83212e3df47acc27b5c8288d29997a5a"></script>
+<script src="https://cdn.counter.dev/script.js" data-id="007392ae-8051-4d2e-854a-549f1b6652d7" data-utcoffset="0"></script>
+
 <script>
 (function () {
   'use strict';
 
-  /* ============================================================
-     ثوابت الإعدادات — نفس بنية mod.html و mod2.html
-     ============================================================ */
+  var STEP_KEY_BASE      = 'maherMods.step';
+  var CURRENT_STEP       = 3;
+  var REQUIRED_STEPS     = [1, 2];
+  var SMARTLINK_URL      = 'https://asiafilm.org/4/01eb6532f18d9a8af8693bc62e6a53fe';
+  var SMARTLINK_DELAY_MS = 500;
 
-  // مفاتيح التخزين المستخدمة في الصفحات السابقة:
-  //   maherMods.step1.<id>  → 'done'
-  //   maherMods.step2.<id>  → 'done'
-  //   maherMods.step3.<id>  → 'done'  (تُضبط هنا)
-  var STEP_KEY_BASE = 'maherMods.step';
+  var COUNTDOWN_MS = 7000;
+  var RING_RADIUS  = 54;
+  var RING_CIRC    = 2 * Math.PI * RING_RADIUS;
 
-  var CURRENT_STEP = 3;                 // رقم هذه الخطوة
-  var REQUIRED_STEPS = [1, 2];          // الخطوات التي يجب إكمالها قبل الوصول
+  var REDIRECT_DELAY_MS = 3200;
 
-  var COUNTDOWN_MS = 7000;                       // مدة العد التنازلي: 7 ثوانٍ
-  var RING_RADIUS  = 54;                         // نصف قطر حلقة العد التنازلي
-  var RING_CIRC    = 2 * Math.PI * RING_RADIUS;  // محيط الحلقة = 339.292
-
-  var REDIRECT_DELAY_MS = 3200;                  // تأخير التحويل عند رفض الوصول
-
-  /* ============================================================
-     عناصر DOM
-     ============================================================ */
   var elLoading  = document.getElementById('stateLoading');
   var elError    = document.getElementById('stateError');
   var elContent  = document.getElementById('stateContent');
@@ -570,29 +518,53 @@ body::before{
   var elTimerNum = document.getElementById('timerNum');
   var elContinue = document.getElementById('continueBtn');
 
-  var redirectTimer = null;   // مؤقت التحويل التلقائي
-  var errAction     = null;   // الإجراء المرتبط بزر الخطأ
+  var redirectTimer = null;
+  var errAction     = null;
 
-  /* ============================================================
-     قراءة المعرّف من الرابط
-     ============================================================ */
   var params = new URLSearchParams(window.location.search);
   var rawId  = params.get('id');
   var modId  = rawId ? rawId.trim() : '';
 
-  /* ============================================================
-     دوال مساعدة للتخزين
-     ============================================================ */
+  function mountIsolatedBanner(containerId, htmlContent, width, minHeight) {
+    var host = document.getElementById(containerId);
+    if (!host) { return; }
+    host.innerHTML = '';
 
-  /** بناء مفتاح التخزين لخطوة معيّنة ومعرّف معيّن. */
+    var iframe = document.createElement('iframe');
+    iframe.style.width = width ? width + 'px' : '100%';
+    iframe.style.minHeight = (minHeight || 60) + 'px';
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('loading', 'lazy');
+    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+
+    iframe.srcdoc =
+      '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">' +
+      '<style>*{margin:0;padding:0;box-sizing:border-box;}body{display:flex;justify-content:center;align-items:center;min-height:' + (minHeight || 60) + 'px;background:transparent;overflow:hidden;}</style>' +
+      '</head><body>' + htmlContent + '</body></html>';
+
+    host.appendChild(iframe);
+  }
+
+  function initBanners() {
+    var nativeHtml =
+      '<script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/c58f4218c67bb9eb4e2ad364bbc0679f"><\/script>' +
+      '<div id="container-c58f4218c67bb9eb4e2ad364bbc0679f"></div>';
+
+    var banner320Html =
+      '<script>' +
+      'atOptions={"key":"2741db42dfe5a2bde10c5162ee5b7b18","format":"iframe","height":50,"width":320,"params":{}};' +
+      '<\/script>' +
+      '<script data-cfasync="false" src="https://bellnewyork.org/22/2741db42dfe5a2bde10c5162ee5b7b18"><\/script>';
+
+    mountIsolatedBanner('bannerNativeWrap', nativeHtml, null, 110);
+    mountIsolatedBanner('banner320Wrap1', banner320Html, 320, 56);
+    mountIsolatedBanner('banner320Wrap2', banner320Html, 320, 56);
+  }
+
   function stepKey(stepNumber, id) {
     return STEP_KEY_BASE + stepNumber + '.' + id;
   }
 
-  /**
-   * هل تم إكمال الخطوة المطلوبة لهذا المعرّف؟
-   * true / false / null (null تعني أن التخزين غير متاح)
-   */
   function isStepDone(stepNumber, id) {
     try {
       return localStorage.getItem(stepKey(stepNumber, id)) === 'done';
@@ -601,27 +573,16 @@ body::before{
     }
   }
 
-  /** تسجيل إكمال الخطوة الحالية لهذا المعرّف. */
   function markCurrentStepDone() {
     try {
       localStorage.setItem(stepKey(CURRENT_STEP, modId), 'done');
-    } catch (e) {
-      /* تجاهل أخطاء التخزين */
-    }
+    } catch (e) {}
   }
 
-  /** رابط صفحة خطوة معيّنة مع الحفاظ على معامل id. */
   function pageForStep(stepNumber) {
     return 'mod' + (stepNumber === 1 ? '' : stepNumber) + '.html?id=' + encodeURIComponent(modId);
   }
 
-  /* ============================================================
-     دوال عرض الحالات
-     ============================================================ */
-
-  /**
-   * إظهار بطاقة خطأ مع رسالة عربية وزر قابل للتخصيص.
-   */
   function showError(title, message, btnLabel, btnFn) {
     elLoading.classList.add('hidden');
     elContent.classList.add('hidden');
@@ -632,23 +593,17 @@ body::before{
     elError.classList.remove('hidden');
   }
 
-  /** إظهار المحتوى الأساسي وإخفاء باقي الحالات. */
   function showContent() {
     elLoading.classList.add('hidden');
     elError.classList.add('hidden');
     elContent.classList.remove('hidden');
+    initBanners();
   }
 
-  /* ============================================================
-     حدث زر الخطأ
-     ============================================================ */
   elErrBtn.addEventListener('click', function () {
     if (typeof errAction === 'function') { errAction(); }
   });
 
-  /* ============================================================
-     (1) التحقق من وجود المعرّف في الرابط
-     ============================================================ */
   if (!modId) {
     showError(
       'معرّف المود غير موجود',
@@ -659,7 +614,6 @@ body::before{
     return;
   }
 
-  // صيغة المعرّف غير مقبولة
   if (/\s/.test(modId) || modId.length > 100) {
     showError(
       'معرّف المود غير صالح',
@@ -670,12 +624,8 @@ body::before{
     return;
   }
 
-  /* ============================================================
-     (2) حماية الوصول التسلسلي: يجب إكمال الخطوات 1 و 2 لهذا المعرّف
-            وإلا نعيد التوجيه إلى أول خطوة ناقصة
-     ============================================================ */
-  var blockedAtStep = 0;      // رقم أول خطوة ناقصة (0 = لا يوجد نقص)
-  var storageBroken = false;  // هل التخزين غير متاح؟
+  var blockedAtStep = 0;
+  var storageBroken = false;
 
   for (var s = 0; s < REQUIRED_STEPS.length; s++) {
     var stepNumber = REQUIRED_STEPS[s];
@@ -691,7 +641,6 @@ body::before{
     }
   }
 
-  // التخزين المحلي غير متاح (وضع التصفح المتخفي الصارم مثلاً)
   if (storageBroken) {
     showError(
       'تعذّر التحقق من الخطوات',
@@ -702,7 +651,6 @@ body::before{
     return;
   }
 
-  // هناك خطوة ناقصة → إعادة التوجيه إلى أول خطوة ناقصة
   if (blockedAtStep > 0) {
     var targetPage = pageForStep(blockedAtStep);
 
@@ -720,24 +668,14 @@ body::before{
     return;
   }
 
-  /* ============================================================
-     (3) تحميل قاعدة البيانات mod.json
-     ============================================================ */
   fetch('mod.json', { cache: 'no-store' })
     .then(function (response) {
-      if (!response.ok) {
-        throw new Error('HTTP ' + response.status);
-      }
+      if (!response.ok) { throw new Error('HTTP ' + response.status); }
       return response.json();
     })
     .then(function (data) {
+      if (!Array.isArray(data)) { throw new Error('تنسيق غير صحيح'); }
 
-      // التحقق من بنية الملف
-      if (!Array.isArray(data)) {
-        throw new Error('تنسيق غير صحيح');
-      }
-
-      // البحث عن المود المطابق للمعرّف
       var mod = null;
       for (var i = 0; i < data.length; i++) {
         if (data[i] && String(data[i].id) === modId) {
@@ -746,7 +684,6 @@ body::before{
         }
       }
 
-      // لم يتم العثور على المود
       if (!mod) {
         showError(
           'لم يتم العثور على المود',
@@ -757,7 +694,6 @@ body::before{
         return;
       }
 
-      // اسم المود غير متوفر
       if (!mod.name) {
         showError(
           'بيانات المود غير مكتملة',
@@ -768,14 +704,11 @@ body::before{
         return;
       }
 
-      /* ---------- عرض اسم المود (نفس الاسم المعروض في الخطوات السابقة) ---------- */
       elModTitle.textContent = mod.name;
       document.title = mod.name + ' — Maher Mods';
 
-      /* ---------- إظهار الصفحة وبدء العد التنازلي ---------- */
       showContent();
       startCountdown();
-
     })
     .catch(function () {
       showError(
@@ -786,12 +719,7 @@ body::before{
       );
     });
 
-  /* ============================================================
-     (4) العد التنازلي (7 ثوانٍ) ثم إظهار زر المتابعة
-     ============================================================ */
   function startCountdown() {
-
-    // تهيئة الحلقة
     elRingProg.style.strokeDasharray  = RING_CIRC;
     elRingProg.style.strokeDashoffset = 0;
     elTimerNum.textContent = Math.ceil(COUNTDOWN_MS / 1000);
@@ -801,26 +729,22 @@ body::before{
 
     function tick(now) {
       if (finished) { return; }
-
       if (startTime === null) { startTime = now; }
 
       var elapsed   = now - startTime;
       var remaining = COUNTDOWN_MS - elapsed;
 
-      // انتهى العد
       if (remaining <= 0) {
         finished = true;
         finishCountdown();
         return;
       }
 
-      // تحديث الرقم المتبقي
       var secondsLeft = Math.ceil(remaining / 1000);
       if (elTimerNum.textContent !== String(secondsLeft)) {
         elTimerNum.textContent = secondsLeft;
       }
 
-      // تحديث حلقة التقدم (تفرغ تدريجيًا)
       var progress = elapsed / COUNTDOWN_MS;
       elRingProg.style.strokeDashoffset = (RING_CIRC * progress).toFixed(2);
 
@@ -830,28 +754,26 @@ body::before{
     requestAnimationFrame(tick);
   }
 
-  /** استبدال العد التنازلي بزر المتابعة الكبير. */
   function finishCountdown() {
     elTimerLbl.classList.add('hidden');
     elRingWrap.classList.add('hidden');
     elContinue.classList.remove('hidden');
   }
 
-  /* ============================================================
-     (5) زر المتابعة: تسجيل إكمال الخطوة 3 والانتقال إلى mod4.html
-     ============================================================ */
   elContinue.addEventListener('click', function () {
-
-    // تسجيل إكمال الخطوة الثالثة — يُستخدم للتحقق في mod4.html
     markCurrentStepDone();
 
-    // الانتقال مع الحفاظ على معامل id كما هو
-    window.location.href = 'mod4.html?id=' + encodeURIComponent(modId);
+    var nextUrl = 'mod4.html?id=' + encodeURIComponent(modId);
+    var win = window.open(nextUrl, '_blank', 'noopener,noreferrer');
+    if (win) {
+      try { win.opener = null; } catch (e) {}
+    }
+
+    setTimeout(function () {
+      window.location.href = SMARTLINK_URL;
+    }, SMARTLINK_DELAY_MS);
   });
 
-  /* ============================================================
-     تنظيف المؤقتات عند مغادرة الصفحة
-     ============================================================ */
   window.addEventListener('pagehide', function () {
     if (redirectTimer) {
       clearTimeout(redirectTimer);
