@@ -681,4 +681,186 @@ body::before{
     var stepNumber = REQUIRED_STEPS[s];
     var state = isStepDone(stepNumber, modId);
 
-    if (
+    if (state === null) {
+      storageBroken = true;
+      break;
+    }
+    if (state !== true) {
+      blockedAtStep = stepNumber;
+      break;
+    }
+  }
+
+  // التخزين المحلي غير متاح (وضع التصفح المتخفي الصارم مثلاً)
+  if (storageBroken) {
+    showError(
+      'تعذّر التحقق من الخطوات',
+      'متصفحك يمنع التخزين المحلي، ولا يمكن التحقق من إكمال الخطوات السابقة. يرجى تمكين التخزين ثم إعادة المحاولة.',
+      'العودة إلى الخطوة الأولى',
+      function () { window.location.href = pageForStep(1); }
+    );
+    return;
+  }
+
+  // هناك خطوة ناقصة → إعادة التوجيه إلى أول خطوة ناقصة
+  if (blockedAtStep > 0) {
+    var targetPage = pageForStep(blockedAtStep);
+
+    showError(
+      'الوصول غير مصرّح به',
+      'يجب إكمال الخطوات السابقة أولًا قبل الوصول إلى هذه الصفحة. سيتم تحويلك تلقائيًا خلال لحظات...',
+      'الانتقال إلى الخطوة المطلوبة',
+      function () { window.location.href = targetPage; }
+    );
+
+    redirectTimer = setTimeout(function () {
+      window.location.replace(targetPage);
+    }, REDIRECT_DELAY_MS);
+
+    return;
+  }
+
+  /* ============================================================
+     (3) تحميل قاعدة البيانات mod.json
+     ============================================================ */
+  fetch('mod.json', { cache: 'no-store' })
+    .then(function (response) {
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+      }
+      return response.json();
+    })
+    .then(function (data) {
+
+      // التحقق من بنية الملف
+      if (!Array.isArray(data)) {
+        throw new Error('تنسيق غير صحيح');
+      }
+
+      // البحث عن المود المطابق للمعرّف
+      var mod = null;
+      for (var i = 0; i < data.length; i++) {
+        if (data[i] && String(data[i].id) === modId) {
+          mod = data[i];
+          break;
+        }
+      }
+
+      // لم يتم العثور على المود
+      if (!mod) {
+        showError(
+          'لم يتم العثور على المود',
+          'لا يوجد مود مطابق لهذا المعرّف في قاعدة البيانات. يرجى العودة إلى الصفحة الرئيسية واختيار مود آخر.',
+          'العودة إلى الصفحة الرئيسية',
+          function () { window.location.href = 'mod.html'; }
+        );
+        return;
+      }
+
+      // اسم المود غير متوفر
+      if (!mod.name) {
+        showError(
+          'بيانات المود غير مكتملة',
+          'لا يمكن عرض اسم هذا المود حاليًا. يرجى المحاولة لاحقًا.',
+          'إعادة المحاولة',
+          function () { window.location.reload(); }
+        );
+        return;
+      }
+
+      /* ---------- عرض اسم المود (نفس الاسم المعروض في الخطوات السابقة) ---------- */
+      elModTitle.textContent = mod.name;
+      document.title = mod.name + ' — Maher Mods';
+
+      /* ---------- إظهار الصفحة وبدء العد التنازلي ---------- */
+      showContent();
+      startCountdown();
+
+    })
+    .catch(function () {
+      showError(
+        'تعذّر تحميل بيانات المود',
+        'حدث خطأ أثناء الاتصال بقاعدة بيانات المودات. يرجى التحقق من اتصالك بالإنترنت ثم إعادة المحاولة.',
+        'إعادة المحاولة',
+        function () { window.location.reload(); }
+      );
+    });
+
+  /* ============================================================
+     (4) العد التنازلي (7 ثوانٍ) ثم إظهار زر المتابعة
+     ============================================================ */
+  function startCountdown() {
+
+    // تهيئة الحلقة
+    elRingProg.style.strokeDasharray  = RING_CIRC;
+    elRingProg.style.strokeDashoffset = 0;
+    elTimerNum.textContent = Math.ceil(COUNTDOWN_MS / 1000);
+
+    var startTime = null;
+    var finished  = false;
+
+    function tick(now) {
+      if (finished) { return; }
+
+      if (startTime === null) { startTime = now; }
+
+      var elapsed   = now - startTime;
+      var remaining = COUNTDOWN_MS - elapsed;
+
+      // انتهى العد
+      if (remaining <= 0) {
+        finished = true;
+        finishCountdown();
+        return;
+      }
+
+      // تحديث الرقم المتبقي
+      var secondsLeft = Math.ceil(remaining / 1000);
+      if (elTimerNum.textContent !== String(secondsLeft)) {
+        elTimerNum.textContent = secondsLeft;
+      }
+
+      // تحديث حلقة التقدم (تفرغ تدريجيًا)
+      var progress = elapsed / COUNTDOWN_MS;
+      elRingProg.style.strokeDashoffset = (RING_CIRC * progress).toFixed(2);
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  /** استبدال العد التنازلي بزر المتابعة الكبير. */
+  function finishCountdown() {
+    elTimerLbl.classList.add('hidden');
+    elRingWrap.classList.add('hidden');
+    elContinue.classList.remove('hidden');
+  }
+
+  /* ============================================================
+     (5) زر المتابعة: تسجيل إكمال الخطوة 3 والانتقال إلى mod4.html
+     ============================================================ */
+  elContinue.addEventListener('click', function () {
+
+    // تسجيل إكمال الخطوة الثالثة — يُستخدم للتحقق في mod4.html
+    markCurrentStepDone();
+
+    // الانتقال مع الحفاظ على معامل id كما هو
+    window.location.href = 'mod4.html?id=' + encodeURIComponent(modId);
+  });
+
+  /* ============================================================
+     تنظيف المؤقتات عند مغادرة الصفحة
+     ============================================================ */
+  window.addEventListener('pagehide', function () {
+    if (redirectTimer) {
+      clearTimeout(redirectTimer);
+      redirectTimer = null;
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
